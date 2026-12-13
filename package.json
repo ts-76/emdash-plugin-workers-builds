@@ -1,0 +1,35 @@
+{
+  "name": "emdash-plugin-workers-builds",
+  "version": "1.0.0",
+  "description": "Trigger Cloudflare Workers Builds from EmDash publication hooks.",
+  "keywords": [
+    "emdash",
+    "emdash-plugin",
+    "cloudflare",
+    "workers-builds"
+  ],
+  "license": "MIT",
+  "repository": "github:ts-76/emdash-plugin-workers-builds",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./runtime": "./dist/runtime.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test hooks.test.mjs",
+    "prepack": "npm test",
+    "prebuild": "node -e \"require('node:fs').writeFileSync('src/version.ts', 'export const version = ' + JSON.stringify(process.env.npm_package_version))\""
+  },
+  "peerDependencies": {
+    "emdash": "^1.7.1"
+  },
+  "devDependencies": {
+    "emdash": "1.7.1",
+    "@cloudflare/workers-types": "5.20261121.1",
+    "typescript": "^5.9.3"
+  }
+}
