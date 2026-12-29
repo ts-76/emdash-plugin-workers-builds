@@ -32,3 +32,11 @@ Remove the plugin from the config and redeploy to disable it. No migration is re
 ## Development
 
 Use Node.js 24 and Vite+ with pnpm. Run `vp install --frozen-lockfile`, `vp run verify` and `npm pack`. Tests mock deploy requests. Follow the [EmDash native distribution guide](https://docs.emdashcms.com/plugins/creating-native-plugins/distributing/) to test the archive in a separate host.
+
+## Checking an npm publication
+
+After publishing, the read-only `verify-published` job waits up to ten minutes for
+`latest`, the archive and provenance metadata. It compares the downloaded bytes
+with the approved SHA-512 and checks the source commit and workflow run.
+If only this check fails, inspect the registry and **re-run failed jobs**.
+Do not re-run the publish job or change the existing tag.
