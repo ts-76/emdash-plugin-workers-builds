@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "085531f3a32e7a6faf6f8636d9832903c3be2cac",
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "emdash-plugin-workers-builds",
+      "include-component-in-tag": false,
+      "include-v-in-tag": true
+    }
+  }
+}
