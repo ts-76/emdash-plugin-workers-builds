@@ -19,17 +19,22 @@
     "./runtime": "./dist/runtime.js"
   },
   "scripts": {
-    "build": "tsc",
-    "test": "npm run build && node --test hooks.test.mjs",
+    "build": "node -e \"require('node:fs').writeFileSync('src/version.ts', 'export const version = ' + JSON.stringify(require('./package.json').version))\" && tsc",
+    "test": "vp run build && node --test hooks.test.mjs",
     "prepack": "npm test",
-    "prebuild": "node -e \"require('node:fs').writeFileSync('src/version.ts', 'export const version = ' + JSON.stringify(process.env.npm_package_version))\""
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "verify": "vp run lint && vp run fmt:check && vp run test"
   },
   "peerDependencies": {
     "emdash": "^1.7.1"
   },
   "devDependencies": {
-    "emdash": "1.7.1",
-    "@cloudflare/workers-types": "5.20261121.1",
-    "typescript": "^5.9.3"
-  }
+    "@cloudflare/workers-types": "5.20261225.1",
+    "emdash": "1.8.0",
+    "typescript": "^5.9.3",
+    "vite-plus": "1.9.0"
+  },
+  "packageManager": "pnpm@12.25.1"
 }

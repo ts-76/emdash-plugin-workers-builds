@@ -31,4 +31,4 @@ Remove the plugin from the config and redeploy to disable it. No migration is re
 
 ## Development
 
-Use Node.js 24 and npm. Run `npm ci`, `npm test` and `npm pack`. Tests mock deploy requests. Follow the [EmDash native distribution guide](https://docs.emdashcms.com/plugins/creating-native-plugins/distributing/) to test the archive in a separate host.
+Use Node.js 24 and Vite+ with pnpm. Run `vp install --frozen-lockfile`, `vp run verify` and `npm pack`. Tests mock deploy requests. Follow the [EmDash native distribution guide](https://docs.emdashcms.com/plugins/creating-native-plugins/distributing/) to test the archive in a separate host.
