@@ -1,3 +1,4 @@
+import manifest from "./package.json" with { type: "json" };
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -83,7 +84,7 @@ test("descriptor serializes only binding name and collections", () => {
   const plugin = workersBuilds({ secretName: "BUILD_ID", collections: ["pages"], token: "hidden" });
   assert.deepEqual(plugin.options, { secretName: "BUILD_ID", collections: ["pages"] });
   assert.equal(plugin.format, "native");
-  assert.equal(plugin.version, process.env.npm_package_version);
+  assert.equal(plugin.version, manifest.version);
   assert.ok(import.meta.resolve(plugin.entrypoint).endsWith("/dist/runtime.js"));
   assert.throws(() => workersBuilds({ secretName: "https://example.com/secret" }));
 });
